@@ -20,8 +20,8 @@
                    'advisory', 'tracking', 'feedback', 'profile'];
   var STATUS_FLOW = ['Processing', 'Shipped', 'Delivered'];
   var CATEGORY_ICONS = {
-    Vegetables: '🥕', Fruits: '🍎', Grains: '🌾', Pulses: '🫘',
-    Dairy: '🥛', Spices: '🌶️', Other: '🌱'
+    Vegetables: '🥕', Fruits: '🍎', Grains: '🌾', Pulses: '🌾',
+    Dairy: '🧈', Spices: '🌶️', Other: '🌱'
   };
   var PAYMENT_LABELS = { cod: 'Cash on Delivery (COD)', upi: 'UPI (Demo)', card: 'Card Payment (Demo)' };
   var PAYMENT_INFO = {
