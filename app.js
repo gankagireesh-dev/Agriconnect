@@ -7,7 +7,7 @@
   'use strict';
 
   /* ---------- Constants & state ---------- */
-  var KEYS = {
+   const KEYS = {
     users: 'fm_users',
     products: 'fm_products',
     carts: 'fm_carts',
@@ -16,25 +16,25 @@
     session: 'fm_session',
     lastOrder: 'fm_last_order'
   };
-  var PROTECTED = ['dashboard', 'marketplace', 'cart', 'payment', 'confirmation',
+  const PROTECTED = ['dashboard', 'marketplace', 'cart', 'payment', 'confirmation',
                    'advisory', 'tracking', 'feedback', 'profile'];
-  var STATUS_FLOW = ['Processing', 'Shipped', 'Delivered'];
-  var CATEGORY_ICONS = {
+  const STATUS_FLOW = ['Processing', 'Shipped', 'Delivered'];
+  const CATEGORY_ICONS = {
     Vegetables: '🥕', Fruits: '🍎', Grains: '🌾', Pulses: '🫘',
     Dairy: '🥛', Spices: '🌶️', Other: '🌱'
   };
-  var PAYMENT_LABELS = { cod: 'Cash on Delivery (COD)', upi: 'UPI (Demo)', card: 'Card Payment (Demo)' };
-  var PAYMENT_INFO = {
+  const PAYMENT_LABELS = { cod: 'Cash on Delivery (COD)', upi: 'UPI (Demo)', card: 'Card Payment (Demo)' };
+  const PAYMENT_INFO = {
     cod: '💵 <strong>Pay on Delivery</strong> – you will pay the amount in cash when your order arrives.',
     upi: '📱 <strong>UPI (Demo)</strong> – clicking the button below simulates a successful UPI payment. No UPI ID or PIN is required.',
     card: '💳 <strong>Card Payment (Demo)</strong> – clicking the button below simulates a successful card payment. No card number, expiry or CVV is required.'
   };
 
-  var currentPage = 'home';
-  var placingOrder = false;      // blocks duplicate order placement
-  var selectedPayment = 'cod';
-  var selectedStars = 0;
-  var feedbackPreselect = null;
+  let currentPage = 'home';
+  let placingOrder = false;
+  let selectedPayment = 'cod';
+  let selectedStars = 0;
+  let feedbackPreselect = null;
 
   /* ---------- Helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -49,7 +49,7 @@
     return '₹' + Number(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  function round2(n) { return Math.round(n * 100) / 100; }
+  const round2 = (n) => Math.round(n * 100) / 100;
 
   function load(key, fallback) {
     try {
@@ -124,7 +124,7 @@
   }
 
   /* ---------- Session ---------- */
-  function currentUsername() { return sessionStorage.getItem(KEYS.session); }
+  const currentUsername = () => sessionStorage.getItem(KEYS.session);
 
   function currentUser() {
     var uname = currentUsername();
@@ -227,7 +227,7 @@
     $('home-guest-actions').hidden = loggedIn;
     $('home-user-actions').hidden = !loggedIn;
     if (loggedIn) {
-      $('hero-welcome').textContent = '🌾 Welcome back, ' + currentUser().name + '! Manage your produce, orders and farming knowledge below.';
+      $('hero-welcome').textContent = `🌾 Welcome back, ${currentUser().name}! Manage your produce, orders and farming knowledge below.`;
     } else {
       $('hero-welcome').textContent = '🌾 Welcome, farmers! Sell your harvest, buy what you need and learn better farming practices – all in one place.';
     }
@@ -812,6 +812,7 @@
     if (!user) { return; }
     var orders = load(KEYS.orders, []).filter(function (o) { return o.username === user.username; });
     var listings = load(KEYS.products, []).filter(function (p) { return p.seller === user.username; });
+    const totalStockValue = listings.reduce( (total, product) => total + (product.qty * product.price),0);
     $('profile-card').innerHTML =
       '<div class="avatar" id="profile-avatar">' + esc(user.name.charAt(0).toUpperCase()) + '</div>' +
       '<h2 id="profile-heading">My Profile</h2>' +
@@ -821,6 +822,7 @@
       '<div class="profile-row"><span>Mobile Number</span><span id="profile-mobile">' + esc(user.mobile) + '</span></div>' +
       '<div class="profile-row"><span>Member Since</span><span id="profile-since">' + esc(formatDate(user.created)) + '</span></div>' +
       '<div class="profile-row"><span>My Listings</span><span id="profile-listings">' + listings.length + '</span></div>' +
+      '<div class="profile-row"><span>Total Stock Value</span><span>' + money(totalStockValue) + '</span></div>' +
       '<div class="profile-row"><span>My Orders</span><span id="profile-orders">' + orders.length + '</span></div>' +
       '</div>';
   }
