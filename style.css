@@ -336,3 +336,12 @@ tfoot td { font-weight: 800; font-size: 1.05rem; background: var(--earth-50); }
 @media print {
   #site-header, #main-nav, #site-footer, .btn-row, .order-actions { display: none !important; }
 }
+.stock-warn {
+  color: #c0392b;
+  background: #fdecea;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 8px 0;
+}

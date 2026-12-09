@@ -381,6 +381,7 @@
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="muted small">Seller: ' + esc(p.sellerName) + '</p>' +
         '<p class="desc">' + esc(p.description) + '</p>' +
+        (p.qty > 0 && p.qty <= 5 ? '<p class="stock-warn">Low stock: only ' + esc(p.qty) + ' kg left</p>' : '') +
         '<div class="product-meta"><span>Available: <strong class="' + (p.qty > 0 ? '' : 'out-stock') + '">' + p.qty + ' kg</strong></span>' +
         '<span class="price">' + money(p.price) + '/kg</span></div>' + buy +
         '</div></article>';
@@ -907,5 +908,4 @@
     init();
   }
 })();
-// AgriConnect: Local update for farmer services
-// AgriConnect: Remote update for marketplace services
+// Updated JavaScript module for Experiment 11
