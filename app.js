@@ -20,7 +20,7 @@
                    'advisory', 'tracking', 'feedback', 'profile'];
   var STATUS_FLOW = ['Processing', 'Shipped', 'Delivered'];
   var CATEGORY_ICONS = {
-    Vegetables: '🥕', Fruits: '🍎', Grains: '🌾', Pulses: '🌾',
+    Vegetables: '🍅', Fruits: '🥭', Grains: '🌾', Pulses: '🌾',
     Dairy: '🧈', Spices: '🌶️', Other: '🌱'
   };
   var PAYMENT_LABELS = { cod: 'Cash on Delivery (COD)', upi: 'UPI (Demo)', card: 'Card Payment (Demo)' };
@@ -113,9 +113,7 @@
         { id: 'p3', name: 'Alphonso Mangoes', category: 'Fruits', qty: 80, price: 150, description: 'Naturally ripened sweet mangoes with rich aroma.', seller: 'farmer1', sellerName: 'Ravi Kumar', created: now },
         { id: 'p4', name: 'Toor Dal', category: 'Pulses', qty: 200, price: 110, description: 'High-protein split pigeon peas, unpolished and fresh.', seller: 'farmer2', sellerName: 'Lakshmi Devi', created: now },
         { id: 'p5', name: 'Desi Cow Ghee', category: 'Dairy', qty: 40, price: 520, description: 'Traditional bilona ghee made from desi cow milk.', seller: 'farmer2', sellerName: 'Lakshmi Devi', created: now },
-        { id: 'p6', name: 'Turmeric Powder', category: 'Spices', qty: 60, price: 180, description: 'Farm-ground turmeric with deep colour and high curcumin.', seller: 'farmer1', sellerName: 'Ravi Kumar', created: now },
-        { id: 'p7', name: 'Red Onions', category: 'Vegetables', qty: 300, price: 22, description: 'Firm, long-lasting red onions graded by size.', seller: 'farmer1', sellerName: 'Ravi Kumar', created: now },
-        { id: 'p8', name: 'Nendran Bananas', category: 'Fruits', qty: 150, price: 35, description: 'Naturally grown bananas, ideal for chips and cooking.', seller: 'farmer2', sellerName: 'Lakshmi Devi', created: now }
+        { id: 'p6', name: 'chilli', category: 'Spices', qty: 60, price: 180, description: 'Farm-ground chilli with deep colour and high curcumin.', seller: 'farmer1', sellerName: 'Ravi Kumar', created: now },
       ]);
     }
     if (!localStorage.getItem(KEYS.carts)) { save(KEYS.carts, {}); }
